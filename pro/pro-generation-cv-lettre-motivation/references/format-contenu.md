@@ -1,6 +1,6 @@
 # Format du fichier contenu.json
 
-`scripts/build_cv.py` lit un JSON à deux clés, `cv` et `lettre`. Tous les textes sont en texte brut (pas de Markdown, pas de HTML) : le script échappe les caractères spéciaux lui-même.
+`scripts/build_cv.py` lit un JSON à trois clés, `cv`, `lettre` et `ats`. `scripts/check_ats.py` relit le même JSON. Tous les textes sont en texte brut (pas de Markdown, pas de HTML) : le script échappe les caractères spéciaux lui-même.
 Exemple complet et anonymisé : `references/exemple-contenu.json`. Les vraies coordonnées et la photo ne sont jamais dans le dépôt (public) : elles viennent de la note Contenu et du dossier `MonVault/Emploi/CV`.
 
 ```json
@@ -21,13 +21,13 @@ Exemple complet et anonymisé : `references/exemple-contenu.json`. Les vraies co
     "experiences": [
       {
         "poste": "Intitulé (passé en majuscules par le script)",
-        "dates": "Du 18/07/2022 à aujourd'hui",
+        "dates": "07/2022 - aujourd'hui",
         "entreprise": "Néoma Business School - Mont-Saint-Aignan",
         "missions": ["4 à 7 puces"],
         "gains": ["2 à 4 puces, résultats chiffrés en premier"]
       }
     ],
-    "experiences_precedentes": ["Du 23/09/2011 au 4/11/2013 - Chef de projet - Société Wyniwyg"],
+    "experiences_precedentes": ["09/2011 - 11/2013 - Chef de projet - Société Wyniwyg"],
     "formations": ["2026 Formation PRINCE2 - Fondations"],
     "diplomes": ["2022 Master 2 Manager en Systèmes d'Information V.A.E CESI Normandie"],
     "competences": [
@@ -44,6 +44,13 @@ Exemple complet et anonymisé : `references/exemple-contenu.json`. Les vraies co
     "paragraphes": ["3 ou 4 paragraphes"],
     "formule": "Formule de politesse",
     "signature": "Bruno DELATTRE"
+  },
+  "ats": {
+    "intitule_offre": "Intitulé exact de l'offre",
+    "mots_cles": [
+      {"terme": "schéma directeur", "priorite": "exigé", "couverture": "couvert", "variantes": ["schémas directeurs"]},
+      {"terme": "ISO 27001", "priorite": "exigé", "couverture": "non couvert"}
+    ]
   }
 }
 ```
@@ -61,3 +68,13 @@ Exemple complet et anonymisé : `references/exemple-contenu.json`. Les vraies co
 - Le CV doit tenir sur 2 pages. Le script le signale sur stderr s'il dépasse.
 - Une expérience détaillée qui ne tient pas en bas de page 1 passe entière en page 2, en pleine largeur. Cela décale formations et compétences et peut créer une page 3 : réduire alors le nombre de puces.
 - La lettre doit tenir sur 1 page (environ 330 à 380 mots de corps). Le script le signale si elle déborde.
+
+## Bloc `ats`
+
+- `intitule_offre` : intitulé exact du poste dans l'offre. Le contrôle vérifie qu'il est dans le CV et dans la lettre.
+- `mots_cles` : un objet par mot-clé de l'offre.
+  - `terme` : tel qu'écrit dans l'offre.
+  - `priorite` : `exigé`, `souhaité` ou `culture`.
+  - `couverture` : `couvert` (preuve directe dans la note), `partiel` (preuve voisine), `non couvert`.
+  - `variantes` : autres écritures acceptées (pluriel, forme longue d'un acronyme).
+- Le contrôle exige dans le CV chaque mot-clé `exigé` et `couvert`. Les `partiel` sont affichés sans être exigés, puisque le terme exact n'est pas prouvé. Le bloc sert aussi de mots-clés aux métadonnées du fichier.

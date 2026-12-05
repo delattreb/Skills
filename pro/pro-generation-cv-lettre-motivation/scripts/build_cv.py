@@ -52,12 +52,16 @@ def style(font="OS", size=10, color=GRIS_TEXTE, leading=None, indent=0, align=TA
 class Page:
     """Canvas avec un curseur vertical mesuré depuis le haut de la page."""
 
-    def __init__(self, path, titre):
+    def __init__(self, path, titre, auteur, sujet="", mots_cles=()):
         self.c = canvas.Canvas(str(path), pagesize=(W, H))
+        # Métadonnées lues par certains ATS
         self.c.setTitle(titre)
-        self.c.setAuthor(titre.split(" ", 1)[-1])
+        self.c.setAuthor(auteur)
+        self.c.setSubject(sujet)
+        self.c.setKeywords(", ".join(mots_cles))
         self.c.setCreator("pro-generation-cv-lettre-motivation")
         self.pages = 1
+        self.avant_saut = None  # dessin à faire sur la page courante avant de la fermer
 
     def para(self, texte, st, x, top, largeur):
         p = Paragraph(escape(texte), st)
@@ -72,6 +76,8 @@ class Page:
         """Texte avec interlettrage (titres de section du gabarit)."""
         c = self.c
         c.saveState()  # l'interlettrage ne doit pas fuir dans le texte suivant
+        # Au-delà d'environ 0,13 x la taille, les extracteurs (ATS) lisent « E X P É R I E N C E S ».
+        espace = min(espace, size * 0.11)
         largeur = pdfmetrics.stringWidth(texte, font, size) + espace * (len(texte) - 1)
         if centre is not None:
             x = centre - largeur / 2
@@ -92,6 +98,9 @@ class Page:
         self.c.drawImage(ImageReader(str(ASSETS / "img" / nom)), x, H - top - h, w, h, mask="auto")
 
     def nouvelle_page(self):
+        if self.avant_saut:
+            self.avant_saut()
+            self.avant_saut = None
         self.c.showPage()
         self.pages += 1
 
@@ -156,8 +165,8 @@ def colonne_droite(p, cv):
         top += 16
 
 
-def construire_cv(cv, chemin):
-    p = Page(chemin, f"CV {cv['nom']}")
+def construire_cv(cv, chemin, mots_cles=()):
+    p = Page(chemin, f"CV {cv['nom']} - {cv['titre']}", cv["nom"], cv["titre"], mots_cles)
     bandeau(p, cv)
     st_acc = style(size=10.5, color=GRIS_ACCROCHE, leading=13.5)
     top = 92
@@ -168,7 +177,9 @@ def construire_cv(cv, chemin):
     if top > 152:
         print("ATTENTION : accroche et recherche débordent du bandeau. Les raccourcir.", file=sys.stderr)
 
-    colonne_droite(p, cv)
+    # Colonne droite dessinée après la colonne gauche : un ATS qui lit le flux dans l'ordre
+    # trouve l'en-tête puis les expériences, et les coordonnées ensuite.
+    p.avant_saut = lambda: colonne_droite(p, cv)
     p.filet(389, 173, 389, 816)
 
     # Colonne gauche page 1, pleine largeur ensuite
@@ -242,13 +253,15 @@ def construire_cv(cv, chemin):
     if cv.get("interets"):
         top = section("Intérêts", [(i, style(leading=12)) for i in cv["interets"]], top)
 
+    if p.avant_saut:
+        p.avant_saut()
     p.c.save()
     return p.pages
 
 
 # ---------------------------------------------------------------- Lettre
 def construire_lettre(l, cv, chemin):
-    p = Page(chemin, f"Lettre de motivation {cv['nom']}")
+    p = Page(chemin, f"Lettre de motivation {cv['nom']} - {l['objet']}", cv["nom"], l["objet"])
     bandeau(p, cv, hauteur=100)
     ct = cv["contact"]
     st_ct = style(size=9.5, color=GRIS_ACCROCHE, leading=12)
@@ -290,7 +303,8 @@ def main():
     suffixe = f" - {a.prefixe}" if a.prefixe else ""
 
     cv_ai = out / f"CV {d['cv']['nom']}{suffixe}.ai"
-    nb = construire_cv(d["cv"], cv_ai)
+    mots_cles = [m["terme"] for m in d.get("ats", {}).get("mots_cles", [])]
+    nb = construire_cv(d["cv"], cv_ai, mots_cles)
     print(f"CV : {nb} page(s) -> {cv_ai}")
     if nb > 2:
         print("ATTENTION : le CV dépasse 2 pages. Couper des missions ou des compétences.", file=sys.stderr)

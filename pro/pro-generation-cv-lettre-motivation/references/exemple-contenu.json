@@ -33,7 +33,7 @@
   "experiences": [
    {
     "poste": "Responsable du pôle BUILD et ERP",
-    "dates": "Du 18/07/2022 à aujourd'hui",
+    "dates": "07/2022 - aujourd'hui",
     "entreprise": "Néoma Business School - Mont-Saint-Aignan",
     "missions": [
      "Structuration et pilotage de la roadmap du Système d'Information avec les métiers",
@@ -51,7 +51,7 @@
    },
    {
     "poste": "Manager SI / Chef de projet SI",
-    "dates": "Du 1/03/2018 au 8/07/2022",
+    "dates": "03/2018 - 07/2022",
     "entreprise": "Société Linkt - Mont-Saint-Aignan",
     "missions": [
      "Management d'une équipe de 11 collaborateurs (chefs de projet et développeurs)",
@@ -67,7 +67,7 @@
    },
    {
     "poste": "Chef de projet",
-    "dates": "Du 9/12/2013 au 28/02/2018",
+    "dates": "12/2013 - 02/2018",
     "entreprise": "Société Econocom - Mont-Saint-Aignan",
     "missions": [
      "Chef de projet, responsable des clients AMF, EDF, TOTAL, VEOLIA, CRÉDIT AGRICOLE",
@@ -81,13 +81,13 @@
    }
   ],
   "experiences_precedentes": [
-   "Du 23/09/2011 au 4/11/2013 - Chef de projet - Société Wyniwyg",
-   "Du 8/12/2008 au 11/08/2011 - Développeur - Société Masternaut",
-   "Du 15/03/2007 au 31/08/2008 - Chef de projet / Développeur - Société AYONIS",
-   "Du 8/12/2003 au 8/03/2007 - Développeur - Société HUIS CLOS",
-   "Du 2/05/2002 au 21/11/2003 - Développeur - Société C2A Informatique",
-   "Du 30/10/2000 au 31/03/2002 - Chef de projet - Société TEAM PARTNERS",
-   "Du 24/02/1997 au 29/09/2000 - Développeur - Société L.S.M"
+   "09/2011 - 11/2013 - Chef de projet - Société Wyniwyg",
+   "12/2008 - 08/2011 - Développeur - Société Masternaut",
+   "03/2007 - 08/2008 - Chef de projet / Développeur - Société AYONIS",
+   "12/2003 - 03/2007 - Développeur - Société HUIS CLOS",
+   "05/2002 - 11/2003 - Développeur - Société C2A Informatique",
+   "10/2000 - 03/2002 - Chef de projet - Société TEAM PARTNERS",
+   "02/1997 - 09/2000 - Développeur - Société L.S.M"
   ],
   "formations": [
    "2026 Formation PRINCE2 - Fondations",
@@ -160,5 +160,71 @@
   ],
   "formule": "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.",
   "signature": "Prénom NOM"
+ },
+ "ats": {
+  "intitule_offre": "Responsable des Systèmes d'Information",
+  "mots_cles": [
+   {
+    "terme": "schéma directeur",
+    "priorite": "exigé",
+    "couverture": "couvert",
+    "variantes": [
+     "schémas directeurs"
+    ]
+   },
+   {
+    "terme": "ERP",
+    "priorite": "exigé",
+    "couverture": "couvert"
+   },
+   {
+    "terme": "PCA",
+    "priorite": "exigé",
+    "couverture": "couvert"
+   },
+   {
+    "terme": "PRA",
+    "priorite": "exigé",
+    "couverture": "couvert"
+   },
+   {
+    "terme": "ITIL",
+    "priorite": "exigé",
+    "couverture": "couvert"
+   },
+   {
+    "terme": "appels d'offres",
+    "priorite": "exigé",
+    "couverture": "couvert"
+   },
+   {
+    "terme": "budget",
+    "priorite": "exigé",
+    "couverture": "couvert"
+   },
+   {
+    "terme": "ISO 27001",
+    "priorite": "exigé",
+    "couverture": "non couvert"
+   },
+   {
+    "terme": "anglais courant",
+    "priorite": "exigé",
+    "couverture": "non couvert"
+   },
+   {
+    "terme": "migration ERP",
+    "priorite": "exigé",
+    "couverture": "partiel",
+    "variantes": [
+     "migration de l'ERP"
+    ]
+   },
+   {
+    "terme": "conduite du changement",
+    "priorite": "souhaité",
+    "couverture": "couvert"
+   }
+  ]
  }
 }

@@ -5,7 +5,7 @@ La version du plugin (`.claude-plugin/plugin.json`) sert de version unique de re
 
 ## [Non publié]
 ### Ajouté
-- `pro-generation-cv-lettre-motivation` 0.1.0 : CV et lettre de motivation sur mesure pour une offre d'emploi, au gabarit « New CV » (fichiers Illustrator .ai), à partir de la note Obsidian `MonVault/Emploi/CV/Contenu.md`.
+- `pro-generation-cv-lettre-motivation` 0.1.0 : CV et lettre de motivation sur mesure pour une offre d'emploi, optimisés pour les ATS et filtres IA (contrôle `check_ats.py`), au gabarit « New CV » (fichiers Illustrator .ai), à partir de la note Obsidian `MonVault/Emploi/CV/Contenu.md`.
 
 ## [4.0.0] — 2026-11-27
 ### Modifié
