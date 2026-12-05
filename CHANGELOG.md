@@ -3,9 +3,11 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 La version du plugin (`.claude-plugin/plugin.json`) sert de version unique de release. Le détail par skill reste dans le `CHANGELOG.md` de chaque skill.
 
-## [Non publié]
+## [4.1.0] — 2026-12-05
 ### Ajouté
-- `pro-generation-cv-lettre-motivation` 0.1.0 : CV et lettre de motivation sur mesure pour une offre d'emploi, optimisés pour les ATS et filtres IA (contrôle `check_ats.py`), au gabarit « New CV » (fichiers Illustrator .ai), à partir de la note Obsidian `MonVault/Emploi/CV/Contenu.md`.
+- `pro-generation-cv-lettre-motivation` 0.1.0 : pour une offre fournie par Bruno, CV de 2 pages et lettre de motivation au gabarit « New CV », en fichiers Illustrator `.ai` datés dans `MonVault/Emploi/CV/`. Analyse des mots-clés de l'offre, optimisation pour les ATS et filtres IA, contrôle `scripts/check_ats.py`, faits tirés uniquement de la note Obsidian `MonVault/Emploi/CV/Contenu.md`, suivi des candidatures dans `MonVault/Emploi/Suivi des candidatures.md`. Aucune donnée personnelle dans le dépôt.
+### Corrigé
+- `pro-recherche-emploi-informatique` 0.5.1 : profil de référence à 30 ans d'expérience (au lieu d'environ 20 ans).
 
 ## [4.0.0] — 2026-11-27
 ### Modifié

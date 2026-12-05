@@ -19,7 +19,7 @@ Le CV et la lettre suivent la même logique : analyser l'offre, en tirer les mot
 | Quoi | Où | Comment la lire |
 |---|---|---|
 | Parcours complet (contenu du CV) | Note Obsidian `MonVault/Emploi/CV/Contenu.md` | Sur le PC : `G:\Mon Drive\ObsidianVault\MonVault\Emploi\CV\Contenu.md` (outils remote-devices, demander le dossier `Emploi` s'il n'est pas connecté). Sinon Google Drive : fichier `Contenu.md` du dossier `MonVault/Emploi/CV`. |
-| Photo | `MonVault/Emploi/CV/photo.jpg` | La copier dans le dossier de travail (device_stage_files, ou téléchargement Drive). |
+| Photo | `MonVault/Emploi/CV/photo.jpg` | La copier dans le dossier de travail (device_stage_files, ou téléchargement Drive). Si elle manque, le script laisse le rond vide : le signaler à Bruno. |
 | Gabarit graphique | `scripts/build_cv.py`, `assets/` | Reproduit `New CV.ai` : ne pas le redessiner. |
 | Structure du JSON | `references/format-contenu.md`, `references/exemple-contenu.json` | Lire avant d'écrire le JSON. |
 | Règles ATS | Section « Passer les ATS et les filtres IA » ci-dessous | Appliquer au CV et à la lettre. |
@@ -28,6 +28,17 @@ Le CV et la lettre suivent la même logique : analyser l'offre, en tirer les mot
 La note Contenu est la seule source de faits. Bruno la tient à jour ; la lire en entier à chaque lancement, sans se fier à une version précédente. Si elle est inaccessible, le dire et s'arrêter : sans elle, le skill n'a rien de vrai à écrire.
 
 Le dépôt est public. Coordonnées, photo et contenu du parcours ne s'y écrivent jamais : ils transitent seulement par le dossier de travail.
+
+## Décisions prises avec Bruno
+
+- Contenu : la note `Contenu.md` fusionne l'ancien CV (2025) et le « New CV » (2026). Elle seule fait foi ; Bruno l'enrichit au fil de l'eau.
+- Forme : gabarit « New CV » reproduit à l'identique (bandeau bleu, photo ronde, colonne droite), polices Open Sans et Liberation Sans à la place de Segoe UI et Arial Rounded. Détails dans `references/format-contenu.md`.
+- Offre : fournie par Bruno à chaque lancement ; le skill ne cherche pas d'offre.
+- Sortie : deux fichiers `.ai` datés, dans `MonVault/Emploi/CV/`. Pas de PDF : Bruno l'exporte depuis Illustrator.
+- Objectif : passer les ATS et filtres IA, sans jamais inventer.
+- Colonne droite : pas d'auto-évaluation (« Expert », « Avancé ») ; Certifications, Expertises, Langues à la place.
+- Ancienneté : 30 ans d'expérience. Satisfaction utilisateur : 87 %, niveau atteint (jamais « +87 % »).
+- Suivi : une ligne par candidature dans `MonVault/Emploi/Suivi des candidatures.md`.
 
 ## La règle qui passe avant tout : ne rien inventer
 
@@ -66,7 +77,7 @@ Beaucoup d'ATS et de filtres IA lisent aussi la lettre. Elle reprend l'intitulé
 
 **Fichier final**
 - Bruno exporte le PDF depuis Illustrator : « Enregistrer sous », format Adobe PDF, sans vectoriser le texte (pas de « Vectoriser », pas de « Créer les contours »). Sinon l'ATS ne lit plus rien.
-- Nom du fichier : `CV Prénom NOM - Intitulé du poste.pdf`, sans accent bizarre ni caractère spécial.
+- Nom du PDF envoyé : sans la date du fichier de travail, par exemple `CV Prénom NOM - Intitulé du poste.pdf`, sans caractère spécial. Le recruteur et l'ATS voient ce nom.
 - Vérification simple après export : sélectionner le texte dans un lecteur PDF et le copier dans un éditeur. Ce qui se colle est ce que l'ATS lit.
 
 ## Déroulé
