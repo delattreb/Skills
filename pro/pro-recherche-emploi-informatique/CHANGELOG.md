@@ -5,6 +5,10 @@ Chaque version publiée est marquée par un tag Git `pro-recherche-emploi-inform
 
 ## [Non publié]
 
+## [0.5.1] — 2026-12-05
+### Corrigé
+- Profil de référence : 30 ans d'expérience (au lieu d'environ 20 ans), comme le CV actuel.
+
 ## [0.5.0] — 2026-11-23
 ### Ajouté
 - Lecture d'une page d'offre : repli sur `curl` quand l'outil de lecture échoue, extraction de `datePosted` et `validThrough` dans le JSON-LD, page 404 traitée comme offre retirée.

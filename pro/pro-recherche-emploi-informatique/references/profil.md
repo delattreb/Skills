@@ -2,7 +2,7 @@
 
 Source : CV de Bruno Delattre (version « New CV »). Utilise-le tel quel pour le classement, sans le redemander.
 
-- **Titre** : Responsable SI / Head of IT, responsable de pôle SI. Environ 20 ans d'expérience.
+- **Titre** : Responsable SI / Head of IT, responsable de pôle SI. 30 ans d'expérience.
 - **Spécialité** : transformation SI, pilotage d'équipes et de roadmap, refonte applicative.
 - **Recherche** : un rôle à forte responsabilité, structurant, sur la transformation SI ou la gouvernance.
 - **Poste actuel** : responsable du pôle Build et ERP depuis juillet 2022 (4 chefs de projet, 2 Business Analysts, budget de 650 K€, marchés, PCA/PRA de l'ERP).
