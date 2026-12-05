@@ -8,6 +8,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [Sem
 ### Ajouté
 - Génération, pour une offre d'emploi, d'un CV de 2 pages et d'une lettre de motivation d'une page au gabarit « New CV » (bandeau bleu, photo ronde, colonne contact / soft skills / niveau), en un seul fichier Illustrator `.ai` par document (l'export PDF se fait dans Illustrator).
 - Fichiers `AAAA-MM-JJ CV - <titre de l'offre>.ai` et `AAAA-MM-JJ Lettre de motivation - <titre de l'offre>.ai`, enregistrés dans `MonVault/Emploi/CV/`, à côté de la note Contenu.
+- Colonne droite sans auto-évaluation : encadrés Certifications, Expertises (mots-clés de l'offre) et Langues à la place de « Niveau ».
+- Suivi des candidatures : une ligne ajoutée à chaque génération dans `MonVault/Emploi/Suivi des candidatures.md`.
 - L'offre est fournie par Bruno (texte, lien ou fichier) ; le skill ne cherche pas d'offre lui-même et la demande si elle manque.
 - Optimisation ATS et filtres IA : termes exacts de l'offre, acronymes en forme longue, intitulé de l'offre dans le titre, l'accroche et l'objet, dates `MM/AAAA`, rubriques standard, ni bourrage ni texte caché, consignes d'export PDF sans vectorisation.
 - `scripts/check_ats.py` : relit les fichiers comme un ATS (pypdf) et contrôle coordonnées, rubriques, ordre de lecture, intitulé, couverture des mots-clés, bourrage.

@@ -17,7 +17,11 @@ Exemple complet et anonymisé : `references/exemple-contenu.json`. Les vraies co
       "telephone": "téléphone de la note Contenu"
     },
     "soft_skills": ["5 lignes maximum"],
-    "niveau": ["Management : Expert", "..."],
+    "encadres": [
+      {"titre": "Certifications", "lignes": ["PRINCE2 Fondations (2026)", "ITIL4 Fondations (2025)"]},
+      {"titre": "Expertises", "lignes": ["4 à 6 mots-clés exigés et couverts, termes de l'offre"]},
+      {"titre": "Langues", "lignes": ["Anglais : technique, lu et écrit"]}
+    ],
     "experiences": [
       {
         "poste": "Intitulé (passé en majuscules par le script)",
@@ -58,7 +62,7 @@ Exemple complet et anonymisé : `references/exemple-contenu.json`. Les vraies co
 ## Gabarit (relevé dans New CV.ai)
 
 - A4. Bandeau bleu #B6D6F0 en haut, photo ronde à gauche, nom 30 pt interlettré, titre 21 pt, accroche et recherche 10,5 pt.
-- Page 1 : expériences à gauche (370 pt de large), filet vertical, colonne droite Contact, Soft skills, Niveau.
+- Page 1 : expériences à gauche (370 pt de large), filet vertical, colonne droite Contact, Soft skills, puis les `encadres` (Certifications, Expertises, Langues). Plus d'encadré « Niveau » : une auto-évaluation (« Expert », « Avancé ») ne pèse rien pour un ATS. Les titres longs sont réduits automatiquement pour tenir dans la colonne ; le script avertit si la colonne déborde.
 - Expériences précédentes : une ligne par poste, sous les expériences détaillées.
 - Page 2 : Formations, Diplômes, Compétences, Intérêts en pleine largeur.
 - Polices : Open Sans (corps et titres de section), Liberation Sans Bold (noms d'entreprise, sous-titres de compétences). Fichiers dans `assets/fonts/`.

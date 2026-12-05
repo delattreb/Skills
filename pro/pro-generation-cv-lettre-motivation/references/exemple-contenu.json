@@ -22,14 +22,6 @@
    "Pédagogie et transmission",
    "Tempérament entreprenant"
   ],
-  "niveau": [
-   "Management : Expert",
-   "Agilité : Expert",
-   "Architecture : Avancé",
-   "E.R.P : Avancé",
-   "Développement : Expert",
-   "Anglais : Technique lu écrit"
-  ],
   "experiences": [
    {
     "poste": "Responsable du pôle BUILD et ERP",
@@ -140,7 +132,34 @@
    "Ludique : Jeu de société, jeu de GO, magie des cartes",
    "Musique : pratique guitare, basse, batterie"
   ],
-  "photo": ""
+  "photo": "",
+  "encadres": [
+   {
+    "titre": "Certifications",
+    "lignes": [
+     "PRINCE2 Fondations (2026)",
+     "ITIL4 Fondations (2025)",
+     "Master 2 Manager en SI (Bac+5)"
+    ]
+   },
+   {
+    "titre": "Expertises",
+    "lignes": [
+     "Schéma directeur SI",
+     "Gouvernance SI",
+     "ERP (Sage X3, Aurion)",
+     "PCA / PRA",
+     "Budget et appels d'offres",
+     "Conduite du changement"
+    ]
+   },
+   {
+    "titre": "Langues",
+    "lignes": [
+     "Anglais : technique, lu et écrit"
+    ]
+   }
+  ]
  },
  "lettre": {
   "destinataire": [

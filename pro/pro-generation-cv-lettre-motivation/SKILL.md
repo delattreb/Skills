@@ -110,7 +110,11 @@ Remplir le bloc `cv` du JSON :
 - **Expériences précédentes.** Une ligne par poste : `MM/AAAA - MM/AAAA - Intitulé - Société`. Une ligne peut s'enrichir d'un détail de la note si l'offre le valorise (par exemple le pilotage de développeurs offshore pour un poste avec prestataires étrangers).
 - **Formations et diplômes.** Formations récentes par défaut ; remonter une formation ancienne seulement si un mot-clé la rend utile.
 - **Compétences.** 4 groupes au plus, renommés et réordonnés selon les mots-clés, avec les termes exacts de l'offre. C'est la zone où l'ATS cherche en priorité : chaque mot-clé exigé et couvert doit s'y retrouver au moins une fois. Les compétences techniques peuvent former un groupe si le poste est technique.
-- **Soft skills, niveau, intérêts.** Reprendre la note ; ordonner les soft skills selon la culture de l'offre.
+- **Colonne droite.** Après Contact et Soft skills (ordonnées selon la culture de l'offre), trois encadrés de faits, sans auto-évaluation : les niveaux « Expert » ou « Avancé » de la note ne s'affichent pas, car un ATS n'en tient pas compte et un recruteur les lit comme un avis sur soi.
+  - **Certifications** : certifications et diplôme le plus élevé (avec « Bac+5 »), les plus utiles à l'offre en premier.
+  - **Expertises** : 4 à 6 mots-clés exigés et couverts, avec les termes exacts de l'offre.
+  - **Langues** : tel que dans la note.
+- **Intérêts.** Reprendre la note.
 - **Contact et photo.** Coordonnées de la note, chemin de la photo copiée.
 
 Le CV tient sur 2 pages : c'est ce que le gabarit prévoit et ce qu'un recruteur lit. Couper ce qui sert peu l'offre plutôt que de tout garder.
@@ -177,6 +181,10 @@ Donner leur emplacement dans la réponse, puis :
 - le rappel d'exporter le PDF sans vectoriser le texte ;
 - les choix faits (titre retenu, missions mises en avant) ;
 - les questions à trancher par Bruno, s'il y en a.
+
+Ajouter ensuite une ligne au tableau de `MonVault/Emploi/Suivi des candidatures.md` (même méthode d'écriture que les `.ai`, en modifiant le fichier existant sans réécrire les lignes déjà présentes) :
+`| AAAA-MM-JJ | Entreprise | Intitulé de l'offre | Réf. | [lien](URL) | [[nom du CV.ai]] | [[nom de la lettre.ai]] | x/y | À envoyer | |`
+La colonne « Exigés couverts » reprend le résultat du contrôle ATS. Si la note n'existe pas, la créer avec l'en-tête du tableau. Bruno met lui-même le statut à jour ensuite (Envoyée, Relancée, Entretien, Refus, Offre, Abandonnée).
 
 Le JSON de travail reste dans le dossier de travail : il ne va ni dans Obsidian ni dans le dépôt.
 

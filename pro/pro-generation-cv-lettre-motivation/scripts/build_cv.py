@@ -142,8 +142,12 @@ def bandeau(p, d, hauteur=142):
 
 
 # ---------------------------------------------------------------- CV
-def titre_section(p, texte, x, top, centre=None):
-    p.texte_espace(texte.upper(), "OSL", 18, GRIS_TITRE, x, top + 15, 3.5, centre=centre)
+def titre_section(p, texte, x, top, centre=None, largeur_max=None):
+    taille = 18
+    if largeur_max:  # titres longs de la colonne droite : réduire plutôt que déborder
+        while taille > 12 and pdfmetrics.stringWidth(texte.upper(), "OSL", taille) * 1.11 > largeur_max:
+            taille -= 0.5
+    p.texte_espace(texte.upper(), "OSL", taille, GRIS_TITRE, x, top + 15, 3.5, centre=centre)
     return top + 24
 
 
@@ -160,14 +164,19 @@ def colonne_droite(p, cv):
     top = p.para(ct["email"], st, x + 19, top + 2, larg - 19) + 6
     p.image("icone-tel.png", x + 2, top, 10, 17)
     top = p.para(ct["telephone"], st, x + 19, top + 3, larg - 19) + 18
-    for titre, cle in [("Soft skills", "soft_skills"), ("Niveau", "niveau")]:
-        if not cv.get(cle):
+    # Pas d'auto-évaluation (« Expert », « Avancé ») : elle ne pèse rien pour un ATS.
+    # Les encadrés portent des faits et des mots-clés de l'offre (certifications, expertises, langues).
+    encadres = [{"titre": "Soft skills", "lignes": cv.get("soft_skills", [])}] + cv.get("encadres", [])
+    for enc in encadres:
+        if not enc["lignes"]:
             continue
         p.filet(x + 10, top, x + 142, top)
-        top = titre_section(p, titre, 0, top + 14, centre)
-        for ligne in cv[cle]:
+        top = titre_section(p, enc["titre"], 0, top + 14, centre, largeur_max=larg)
+        for ligne in enc["lignes"]:
             top = p.para(ligne, style(size=10, color=GRIS_TEXTE, leading=12.5), x - 6, top, larg)
         top += 16
+    if top > 818:
+        print("ATTENTION : la colonne droite déborde en bas de page 1. Raccourcir les encadrés.", file=sys.stderr)
 
 
 def construire_cv(cv, chemin, mots_cles=()):

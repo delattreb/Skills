@@ -4,6 +4,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [Sem
 Chaque version publiée est marquée par un tag Git `pro-recherche-emploi-informatique-vX.Y.Z`.
 
 ## [Non publié]
+### Corrigé
+- Profil de référence : 30 ans d'expérience (au lieu d'environ 20 ans), comme le CV actuel.
 
 ## [0.5.0] — 2026-11-23
 ### Ajouté
