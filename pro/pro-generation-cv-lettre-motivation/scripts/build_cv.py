@@ -2,7 +2,10 @@
 """Génère le CV et la lettre de motivation au gabarit « New CV ».
 
 Usage :
-    python build_cv.py contenu.json dossier_sortie [--prefixe "Entreprise - Poste"]
+    python build_cv.py contenu.json dossier_sortie [--date AAAA-MM-JJ] [--titre "Titre de l'offre"]
+
+Fichiers produits : « AAAA-MM-JJ CV - <titre>.ai » et « AAAA-MM-JJ Lettre de motivation - <titre>.ai ».
+Par défaut : date du jour, titre = ats.intitule_offre du JSON.
 
 Le JSON contient deux clés : "cv" et "lettre" (voir references/format-contenu.md).
 Les données personnelles (coordonnées, photo) viennent du JSON, jamais du dépôt.
@@ -10,6 +13,8 @@ Sortie, pour chaque document : un seul fichier .ai (PDF compatible Illustrator,
 texte vectoriel éditable). L'export PDF se fait dans Illustrator.
 """
 import argparse
+import datetime
+import re
 import json
 import sys
 from pathlib import Path
@@ -291,18 +296,25 @@ def construire_lettre(l, cv, chemin):
     return top
 
 
+def nom_fichier(texte):
+    """Lettres, chiffres, espaces et . _ - seulement : un nom sûr pour Drive, Obsidian et Windows."""
+    return re.sub(r"\s+", " ", re.sub(r"[^\w .-]", " ", texte)).strip(" .")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("contenu")
     ap.add_argument("sortie")
-    ap.add_argument("--prefixe", default="")
+    ap.add_argument("--date", default=datetime.date.today().isoformat())
+    ap.add_argument("--titre", default="")
     a = ap.parse_args()
     d = json.loads(Path(a.contenu).read_text(encoding="utf-8"))
     out = Path(a.sortie)
     out.mkdir(parents=True, exist_ok=True)
-    suffixe = f" - {a.prefixe}" if a.prefixe else ""
+    titre = nom_fichier(a.titre or d.get("ats", {}).get("intitule_offre") or d["cv"]["titre"])
+    base = f"{a.date} {{}} - {titre}.ai"
 
-    cv_ai = out / f"CV {d['cv']['nom']}{suffixe}.ai"
+    cv_ai = out / base.format("CV")
     mots_cles = [m["terme"] for m in d.get("ats", {}).get("mots_cles", [])]
     nb = construire_cv(d["cv"], cv_ai, mots_cles)
     print(f"CV : {nb} page(s) -> {cv_ai}")
@@ -310,11 +322,12 @@ def main():
         print("ATTENTION : le CV dépasse 2 pages. Couper des missions ou des compétences.", file=sys.stderr)
 
     if d.get("lettre"):
-        lm_ai = out / f"Lettre de motivation {d['cv']['nom']}{suffixe}.ai"
+        lm_ai = out / base.format("Lettre de motivation")
         construire_lettre(d["lettre"], d["cv"], lm_ai)
         print(f"Lettre -> {lm_ai}")
 
 
+assert nom_fichier("Responsable SI (H/F) : Rouen") == "Responsable SI H F Rouen"
 
 if __name__ == "__main__":
     main()

@@ -8,6 +8,7 @@ description: "Génère pour une offre d'emploi donnée un CV sur mesure et la le
 Pour une offre d'emploi passée en référence, ce skill produit :
 1. un CV de 2 pages au gabarit « New CV » ;
 2. une lettre de motivation d'une page, au même en-tête ;
+   tous deux enregistrés dans `MonVault/Emploi/CV/`, à côté de la note Contenu, nommés avec la date et le titre de l'offre ;
 3. chacun en un seul fichier Illustrator `.ai` (texte vectoriel éditable). Pas de PDF : Bruno l'exporte lui-même depuis Illustrator ;
 4. dans la réponse, l'analyse des mots-clés de l'offre, leur couverture par le parcours et le résultat du contrôle ATS.
 
@@ -135,10 +136,14 @@ Une page, environ 300 à 380 mots de corps, en français, vouvoiement.
 Écrire le JSON dans le dossier de travail (jamais dans le dépôt), puis :
 
 ```bash
-python scripts/build_cv.py contenu.json sortie --prefixe "Entreprise - Intitulé court"
+python scripts/build_cv.py contenu.json sortie --titre "Titre de l'offre"
 ```
 
-Dépendances : `requirements.txt` (reportlab, Pillow, pypdf). Le préfixe entre dans le nom des fichiers : n'y mettre que des lettres, chiffres, espaces et tirets.
+Dépendances : `requirements.txt` (reportlab, Pillow, pypdf). Le script nomme les fichiers avec la date du jour et le titre de l'offre (par défaut `ats.intitule_offre`) :
+- `AAAA-MM-JJ CV - <titre de l'offre>.ai`
+- `AAAA-MM-JJ Lettre de motivation - <titre de l'offre>.ai`
+
+Il retire du titre les caractères qui posent problème dans un nom de fichier (`/`, `:`, apostrophes, parenthèses).
 
 ### 6. Vérifier
 
@@ -152,7 +157,7 @@ Convertir les pages en images et les regarder (`pdftoppm -r 60 -png fichier.ai a
 Lancer ensuite le contrôle ATS :
 
 ```bash
-python scripts/check_ats.py contenu.json "sortie/CV ... .ai" "sortie/Lettre de motivation ... .ai"
+python scripts/check_ats.py contenu.json "sortie/AAAA-MM-JJ CV - <titre>.ai" "sortie/AAAA-MM-JJ Lettre de motivation - <titre>.ai"
 ```
 
 Il relit les fichiers comme un ATS (extraction de texte) et vérifie coordonnées, titres de rubrique, ordre des sections, intitulé de l'offre, présence de chaque mot-clé couvert dans le CV et la lettre, bourrage. Tant qu'il sort en échec, corriger le JSON et régénérer. Viser 100 % des mots-clés exigés et couverts dans le CV, et la majorité des souhaités.
@@ -161,14 +166,19 @@ Relire enfin chaque puce du CV et chaque phrase de la lettre contre la note Cont
 
 ### 7. Livrer
 
-Envoyer les deux fichiers `.ai`. Dans la réponse :
+Écrire les deux fichiers `.ai` dans le même dossier que la note Contenu : `MonVault/Emploi/CV/`.
+- Sur le PC : `G:\Mon Drive\ObsidianVault\MonVault\Emploi\CV\` (device_commit_files, dossier `Emploi` connecté).
+- Sinon Google Drive : créer les fichiers dans le dossier `MonVault/Emploi/CV` (create_file, `disableConversionToGoogleType`).
+- Si un fichier du même nom existe déjà (même offre, même jour), demander avant de l'écraser.
+
+Donner leur emplacement dans la réponse, puis :
 - la table des mots-clés exigés et souhaités, avec leur couverture (couvert, partiel, non couvert) et le nombre d'occurrences dans le CV et la lettre (sortie du contrôle ATS) ;
 - les exigences non couvertes, que l'ATS pourra pénaliser, et ce que Bruno peut faire (ajouter une preuve réelle à la note, la mentionner en entretien) ;
 - le rappel d'exporter le PDF sans vectoriser le texte ;
 - les choix faits (titre retenu, missions mises en avant) ;
 - les questions à trancher par Bruno, s'il y en a.
 
-Si Bruno demande d'enregistrer la candidature ailleurs (Google Drive, Obsidian), le faire en plus.
+Le JSON de travail reste dans le dossier de travail : il ne va ni dans Obsidian ni dans le dépôt.
 
 ## Ouvrir et retoucher dans Illustrator
 
