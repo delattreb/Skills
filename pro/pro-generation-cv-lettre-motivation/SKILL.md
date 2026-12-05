@@ -27,11 +27,38 @@ Le CV et la lettre suivent la même logique : analyser l'offre, en tirer les mot
 
 La note Contenu est la seule source de faits. Bruno la tient à jour ; la lire en entier à chaque lancement, sans se fier à une version précédente. Si elle est inaccessible, le dire et s'arrêter : sans elle, le skill n'a rien de vrai à écrire.
 
+### Structure de la note Contenu
+
+La note est une banque de briques, pas un CV :
+
+| Section | Contenu | Usage |
+|---|---|---|
+| 1. Identité et contact | Coordonnées, ancienneté | En-tête, colonne Contact |
+| 2. Ce que je cherche | Postes visés et écartés, secteurs, zone, préavis, motivations | Ligne « Recherche », fin de la lettre, signal si l'offre sort de la cible |
+| 3. Profils cibles P1 à P6 | Titre, accroche, réalisations à mettre en avant par famille de poste | Point de départ du titre et de l'accroche |
+| 4. Expériences détaillées | Contexte de chaque poste, puis briques NEO-xx, LIN-xx, ECO-xx (fait, thèmes, termes d'offres, preuve) | Puces d'expérience |
+| 5. Expériences précédentes | Une ligne par poste avec détail | Bloc « Expériences précédentes » |
+| 6. Réalisations R1, R2... | Situation, Action, Résultat | Puces « gains », paragraphes de la lettre |
+| 7. Compétences et preuves | Chaque compétence renvoie à ses briques | Rubrique Compétences, encadré Expertises |
+| 8. Lexique d'équivalences | Mes termes = termes des offres | Reformulation avec les mots de l'offre |
+| 9. Outils | Outils utilisés | Compétences, mots-clés ATS |
+| 10. Formations, diplômes, certifications | Liste datée | Rubriques Formations, Diplômes, encadré Certifications |
+| 11. Langues, soft skills, intérêts | Dont niveaux internes, jamais affichés | Colonne droite, Intérêts |
+| 12. Points à confirmer | Questions ouvertes | Formulations prudentes |
+
+### Cases vides et propositions
+
+- `[à compléter]` : détail que Bruno n'a pas encore donné. Ne rien écrire à sa place, ni l'estimer. Si la ligne contient aussi un fait (« Résultat : incidents réduits de 25 % ; ... [à compléter : de combien] »), le fait est utilisable, la partie entre crochets ne l'est pas.
+- `[à valider]` : proposition de Claude que Bruno n'a pas confirmée (accroches des profils cibles, lignes du lexique). Ne pas l'utiliser telle quelle : une accroche se réécrit à partir des briques, une équivalence non validée ne sert pas à remplacer un terme.
+- Une réalisation ne sert que si sa situation et son résultat sont remplis. Sinon, utiliser seulement les faits de ses briques.
+- Une formation dont la certification n'est pas confirmée s'écrit « Formation PRINCE2 Fondations », jamais « Certifié PRINCE2 ».
+- Les « termes d'offres » d'une brique servent à repérer la brique qui répond à un mot-clé. Pour écrire le terme de l'offre à la place du fait, il faut qu'il désigne la même chose (par exemple « plan de continuité d'activité (PCA) » pour « PCA ») ou qu'une ligne validée du lexique le permette.
+
 Le dépôt est public. Coordonnées, photo et contenu du parcours ne s'y écrivent jamais : ils transitent seulement par le dossier de travail.
 
 ## Décisions prises avec Bruno
 
-- Contenu : la note `Contenu.md` fusionne l'ancien CV (2025) et le « New CV » (2026). Elle seule fait foi ; Bruno l'enrichit au fil de l'eau.
+- Contenu : la note `Contenu.md` fusionne l'ancien CV (2025) et le « New CV » (2026), organisée en banque de briques (profils cibles, briques identifiées, réalisations, compétences prouvées, lexique, outils). Elle seule fait foi ; Bruno complète au fil de l'eau les cases `[à compléter]` et `[à valider]`.
 - Forme : gabarit « New CV » reproduit à l'identique (bandeau bleu, photo ronde, colonne droite), polices Open Sans et Liberation Sans à la place de Segoe UI et Arial Rounded. Détails dans `references/format-contenu.md`.
 - Offre : fournie par Bruno à chaque lancement ; le skill ne cherche pas d'offre.
 - Sortie : deux fichiers `.ai` datés, dans `MonVault/Emploi/CV/`. Pas de PDF : Bruno l'exporte depuis Illustrator.
@@ -104,7 +131,9 @@ Construire la liste des mots-clés de l'offre, chacun classé :
 
 Prendre les termes de l'offre tels qu'ils sont écrits (« schéma directeur », « PCA/PRA », « ITIL », « appels d'offres »), puisque ce sont ceux que le recruteur et les outils de tri cherchent.
 
-Pour chaque mot-clé, chercher dans la note Contenu la ou les preuves : poste, mission, gain, formation. Noter le résultat : **couvert** (preuve directe), **partiel** (preuve voisine), **non couvert**.
+Pour chaque mot-clé, chercher dans la note Contenu la ou les briques qui le prouvent : par leurs thèmes et leurs termes d'offres (section 4), par les compétences et leurs renvois (section 7), par le lexique validé (section 8), par les outils (section 9). Noter le résultat avec les identifiants des briques : **couvert** (preuve directe, par exemple NEO-06), **partiel** (preuve voisine), **non couvert**.
+
+Choisir aussi le profil cible le plus proche (section 3). Si l'offre tombe dans les postes ou secteurs écartés (section 2), le signaler à Bruno avant de générer.
 
 Cette table guide tout le reste. Elle va dans le bloc `ats` du JSON (intitulé exact de l'offre, mots-clés avec priorité, couverture et variantes d'écriture), que le contrôle ATS relit. Les mots-clés exigés et couverts doivent apparaître dans le CV, avec le mot de l'offre, et les plus forts dans la lettre.
 
@@ -114,13 +143,13 @@ Relever aussi les critères de filtre que l'ATS applique souvent avant tout : in
 
 Remplir le bloc `cv` du JSON :
 
-- **Titre.** L'intitulé du poste visé quand il correspond au niveau réel de Bruno (par exemple « Responsable des Systèmes d'Information »). Sinon, garder « Responsable de pôle SI ».
-- **Accroche.** Deux lignes : intitulé visé et ancienneté, puis 3 ou 4 mots-clés exigés et couverts, avec les mots de l'offre. Elle doit rester dans le bandeau bleu.
+- **Titre.** Partir du titre du profil cible retenu, puis reprendre l'intitulé exact de l'offre quand il correspond au niveau réel de Bruno. Sinon, garder « Responsable de pôle SI ».
+- **Accroche.** Partir de l'accroche du profil cible si elle est validée, sinon la composer à partir des briques. Deux lignes : intitulé visé et ancienneté, puis 3 ou 4 mots-clés exigés et couverts, avec les mots de l'offre. Elle doit rester dans le bandeau bleu.
 - **Recherche.** Une phrase courte, sur une ligne, réécrite pour le poste visé.
-- **Expériences détaillées.** Les trois postes récents de la note, dans l'ordre chronologique inverse, dates au format `MM/AAAA - MM/AAAA`. Pour chacun, garder les 4 à 7 missions qui portent le plus de mots-clés, les ordonner par pertinence pour l'offre, et les reformuler avec les mots de l'offre. Les gains chiffrés passent en premier.
+- **Expériences détaillées.** Les trois postes récents de la note, dans l'ordre chronologique inverse, dates au format `MM/AAAA - MM/AAAA`. Pour chacun, garder les 4 à 7 briques qui portent le plus de mots-clés, les ordonner par pertinence pour l'offre, et les reformuler avec les mots de l'offre en gardant leur preuve chiffrée. Les « gains » viennent des résultats des réalisations et des preuves des briques. Le contexte du poste (secteur, taille, périmètre) peut compléter la ligne de l'entreprise quand l'offre le valorise.
 - **Expériences précédentes.** Une ligne par poste : `MM/AAAA - MM/AAAA - Intitulé - Société`. Une ligne peut s'enrichir d'un détail de la note si l'offre le valorise (par exemple le pilotage de développeurs offshore pour un poste avec prestataires étrangers).
 - **Formations et diplômes.** Formations récentes par défaut ; remonter une formation ancienne seulement si un mot-clé la rend utile.
-- **Compétences.** 4 groupes au plus, renommés et réordonnés selon les mots-clés, avec les termes exacts de l'offre. C'est la zone où l'ATS cherche en priorité : chaque mot-clé exigé et couvert doit s'y retrouver au moins une fois. Les compétences techniques peuvent former un groupe si le poste est technique.
+- **Compétences.** 4 groupes au plus, tirés de la section 7 : seulement les compétences qui renvoient à une brique, plus les outils de la section 9 cités par l'offre. Renommer et réordonner les groupes selon les mots-clés, avec les termes exacts de l'offre. C'est la zone où l'ATS cherche en priorité : chaque mot-clé exigé et couvert doit s'y retrouver au moins une fois. Les compétences techniques peuvent former un groupe si le poste est technique.
 - **Colonne droite.** Après Contact et Soft skills (ordonnées selon la culture de l'offre), trois encadrés de faits, sans auto-évaluation : les niveaux « Expert » ou « Avancé » de la note ne s'affichent pas, car un ATS n'en tient pas compte et un recruteur les lit comme un avis sur soi.
   - **Certifications** : certifications et diplôme le plus élevé (avec « Bac+5 »), les plus utiles à l'offre en premier.
   - **Expertises** : 4 à 6 mots-clés exigés et couverts, avec les termes exacts de l'offre.
@@ -140,7 +169,8 @@ Une page, environ 300 à 380 mots de corps, en français, vouvoiement.
 - Lieu et date : commune de l'adresse de la note + date du jour en toutes lettres.
 - Objet : intitulé exact de l'offre, et sa référence si elle existe.
 - Paragraphe 1 : pourquoi ce poste dans cette entreprise, avec un élément précis tiré de l'offre ou de la recherche sur l'entreprise.
-- Paragraphes 2 et 3 : deux ou trois réalisations de la note qui répondent aux mots-clés exigés, avec leurs chiffres réels et les mots de l'offre.
+- Paragraphes 2 et 3 : deux ou trois réalisations (section 6) qui répondent aux mots-clés exigés, dans l'ordre Situation, Action, Résultat, avec leurs chiffres réels et les mots de l'offre. Prendre d'abord celles listées par le profil cible retenu. Une réalisation incomplète se remplace par les faits de ses briques.
+- Les motivations de la section 2 nourrissent le paragraphe 1 et le paragraphe final.
 - Paragraphe final : ce que Bruno apporte sur les enjeux de l'offre, disponibilité pour un entretien.
 - Formule de politesse classique.
 
@@ -191,7 +221,8 @@ Donner leur emplacement dans la réponse, puis :
 - les exigences non couvertes, que l'ATS pourra pénaliser, et ce que Bruno peut faire (ajouter une preuve réelle à la note, la mentionner en entretien) ;
 - le rappel d'exporter le PDF sans vectoriser le texte ;
 - les choix faits (titre retenu, missions mises en avant) ;
-- les questions à trancher par Bruno, s'il y en a.
+- les questions à trancher par Bruno, s'il y en a ;
+- les cases `[à compléter]` et `[à valider]` de la note qui, remplies, auraient renforcé cette candidature (au plus 5, les plus utiles d'abord). C'est ainsi que la note s'enrichit d'une offre à l'autre.
 
 Ajouter ensuite une ligne au tableau de `MonVault/Emploi/Suivi des candidatures.md` (même méthode d'écriture que les `.ai`, en modifiant le fichier existant sans réécrire les lignes déjà présentes) :
 `| AAAA-MM-JJ | Entreprise | Intitulé de l'offre | Réf. | [lien](URL) | [[nom du CV.ai]] | [[nom de la lettre.ai]] | x/y | À envoyer | |`
@@ -205,4 +236,4 @@ Le `.ai` est un PDF compatible Illustrator : Illustrator et VectorCraft l'ouvren
 
 ## Mettre à jour le parcours
 
-Quand Bruno donne une nouvelle expérience, formation, certification ou un nouveau chiffre, modifier la note Contenu (section concernée, même format, date `mis_a_jour` du YAML) et le dire. Le connecteur Google Drive ne peut pas modifier cette note : passer par le PC (remote-devices).
+Quand Bruno donne une nouvelle expérience, formation, certification ou un nouveau chiffre, modifier la note Contenu : remplir la case `[à compléter]` concernée ou ajouter une brique avec le prochain identifiant (NEO-10, R9...), au même format, puis la relier dans la section 7. Mettre à jour la date `mis_a_jour` du YAML et le dire. Quand il valide une proposition, retirer la marque `[à valider]`. Le connecteur Google Drive ne peut pas modifier cette note : passer par le PC (remote-devices).
