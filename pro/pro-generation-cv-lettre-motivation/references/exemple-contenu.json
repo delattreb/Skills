@@ -1,0 +1,164 @@
+{
+ "cv": {
+  "nom": "Prénom NOM",
+  "titre": "Responsable des Systèmes d'Information",
+  "accroche": [
+   "Responsable SI / Head of IT - 30 ans d'expérience, dont 8 ans de management SI.",
+   "Schéma directeur, gouvernance SI, ERP, continuité de service, budget."
+  ],
+  "recherche": "Recherche : direction d'un SI de groupe, en lien étroit avec les métiers.",
+  "contact": {
+   "adresse": [
+    "1 rue de l'Exemple",
+    "76000 Rouen"
+   ],
+   "email": "prenom.nom@example.com",
+   "telephone": "06.00.00.00.00"
+  },
+  "soft_skills": [
+   "Leadership naturel",
+   "Diplomatie, esprit d'équipe",
+   "Rigueur, adaptabilité",
+   "Pédagogie et transmission",
+   "Tempérament entreprenant"
+  ],
+  "niveau": [
+   "Management : Expert",
+   "Agilité : Expert",
+   "Architecture : Avancé",
+   "E.R.P : Avancé",
+   "Développement : Expert",
+   "Anglais : Technique lu écrit"
+  ],
+  "experiences": [
+   {
+    "poste": "Responsable du pôle BUILD et ERP",
+    "dates": "Du 18/07/2022 à aujourd'hui",
+    "entreprise": "Néoma Business School - Mont-Saint-Aignan",
+    "missions": [
+     "Structuration et pilotage de la roadmap du Système d'Information avec les métiers",
+     "Management de 4 chefs de projet et 2 Business Analysts",
+     "Gestion du budget SI : 650 K€",
+     "Gestion des marchés, sourcing et suivi des prestataires",
+     "Mise en place des PCA et PRA de l'ERP",
+     "Recueil des besoins, analyse des risques, pilotage des projets"
+    ],
+    "gains": [
+     "Incidents réduits de 25 %, satisfaction utilisateur de 87 %",
+     "Mise en place d'outils structurants",
+     "Amélioration des délais de livraison"
+    ]
+   },
+   {
+    "poste": "Manager SI / Chef de projet SI",
+    "dates": "Du 1/03/2018 au 8/07/2022",
+    "entreprise": "Société Linkt - Mont-Saint-Aignan",
+    "missions": [
+     "Management d'une équipe de 11 collaborateurs (chefs de projet et développeurs)",
+     "Structuration et pilotage de la roadmap du Système d'Information",
+     "Pilotage d'un portefeuille de 11 projets",
+     "Validation des dossiers techniques et fonctionnels, accompagnement MOA"
+    ],
+    "gains": [
+     "Mise en place d'une plateforme CI/CD",
+     "Création de l'outillage de production interne",
+     "Mise en application de la méthodologie agile (Scrum)"
+    ]
+   },
+   {
+    "poste": "Chef de projet",
+    "dates": "Du 9/12/2013 au 28/02/2018",
+    "entreprise": "Société Econocom - Mont-Saint-Aignan",
+    "missions": [
+     "Chef de projet, responsable des clients AMF, EDF, TOTAL, VEOLIA, CRÉDIT AGRICOLE",
+     "Responsable du service Delivery / Tests, management d'une équipe de testeurs",
+     "Avant-vente, propositions commerciales, spécifications fonctionnelles et techniques"
+    ],
+    "gains": [
+     "Augmentation de la qualité du delivery",
+     "Amélioration des délais de livraison"
+    ]
+   }
+  ],
+  "experiences_precedentes": [
+   "Du 23/09/2011 au 4/11/2013 - Chef de projet - Société Wyniwyg",
+   "Du 8/12/2008 au 11/08/2011 - Développeur - Société Masternaut",
+   "Du 15/03/2007 au 31/08/2008 - Chef de projet / Développeur - Société AYONIS",
+   "Du 8/12/2003 au 8/03/2007 - Développeur - Société HUIS CLOS",
+   "Du 2/05/2002 au 21/11/2003 - Développeur - Société C2A Informatique",
+   "Du 30/10/2000 au 31/03/2002 - Chef de projet - Société TEAM PARTNERS",
+   "Du 24/02/1997 au 29/09/2000 - Développeur - Société L.S.M"
+  ],
+  "formations": [
+   "2026 Formation PRINCE2 - Fondations",
+   "2025 Formation ITIL4 - Fondations",
+   "2024 Formation & veille technologique - Intelligence Artificielle",
+   "2019 Formation Manager - Société Linkt",
+   "2019 Formation ERP Sage X3 - Développement"
+  ],
+  "diplomes": [
+   "2022 Master 2 Manager en Systèmes d'Information - V.A.E, CESI Normandie",
+   "1996 B.T.S Informatique Industrielle - Lycée \"La Providence\", Amiens",
+   "1994 B.A.C Électrotechnique - Lycée \"La Châtaigneraie\", Le Mesnil-Esnard"
+  ],
+  "competences": [
+   {
+    "titre": "Pilotage stratégique & Gouvernance du SI (Expert)",
+    "items": [
+     "Construction et mise en œuvre de roadmaps SI alignées aux enjeux business",
+     "Définition d'architectures cibles et trajectoires d'évolution",
+     "Cartographie applicative, analyse d'impacts, gestion des risques"
+    ]
+   },
+   {
+    "titre": "Management & Leadership (Expert)",
+    "items": [
+     "Management hiérarchique et fonctionnel (jusqu'à 11 collaborateurs : chefs de projet, développeurs, QA)",
+     "Conduite du changement auprès des équipes techniques et métiers",
+     "Gestion du budget, appels d'offres, sourcing, négociation prestataires & contrats"
+    ]
+   },
+   {
+    "titre": "ERP & Continuité de service (Avancé)",
+    "items": [
+     "ERP Sage X3 : développement, intégration, cadrage, accompagnement utilisateurs",
+     "Aurion : administration, paramétrage, exploitation ; PCA et PRA de l'ERP"
+    ]
+   },
+   {
+    "titre": "Méthodologies & Process (Expert)",
+    "items": [
+     "Processus ITIL (incidents, problèmes, changements), formation ITIL4 Fondations",
+     "Pilotage de projets : PRINCE2 Fondations, Agile Scrum, recette & tests (QA)"
+    ]
+   }
+  ],
+  "interets": [
+   "Sport : Course à pied, V.T.T",
+   "Art : Photographie, dessin www.exemple.com/portfolio",
+   "Lecture : Roman, historique",
+   "Ludique : Jeu de société, jeu de GO, magie des cartes",
+   "Musique : pratique guitare, basse, batterie"
+  ],
+  "photo": ""
+ },
+ "lettre": {
+  "destinataire": [
+   "Service Recrutement",
+   "Normandie Agro Industrie",
+   "Rouen"
+  ],
+  "lieu_date": "La Rue Saint-Pierre, le 5 décembre 2026",
+  "objet": "Candidature au poste de Responsable des Systèmes d'Information H/F",
+  "reference": "RSI-2612",
+  "salutation": "Madame, Monsieur,",
+  "paragraphes": [
+   "Vous recherchez un Responsable des Systèmes d'Information pour construire le schéma directeur de votre groupe et conduire la migration de votre ERP. Ce sont précisément les sujets sur lesquels je travaille depuis huit ans, et rejoindre un groupe industriel normand, au plus près de ses métiers, correspond au rôle structurant que je recherche.",
+   "Responsable du pôle SI BUILD et ERP chez Néoma Business School depuis 2022, je pilote la roadmap du Système d'Information, un budget de 650 K€ et une équipe de quatre chefs de projet et deux Business Analysts. J'y ai mis en place les PCA et PRA de l'ERP, géré les marchés et le suivi des prestataires. Les incidents ont baissé de 25 % et la satisfaction utilisateur atteint 87 %.",
+   "Auparavant, chez Linkt, j'ai managé onze collaborateurs et piloté un portefeuille de onze projets, de l'architecture du SI à la recette, en installant une plateforme CI/CD et des pratiques agiles. Mes années de chef de projet chez Econocom, auprès de clients comme EDF ou TOTAL, m'ont appris à tenir des engagements de delivery et à dialoguer avec des directions métiers exigeantes.",
+   "Formé à ITIL4 et à PRINCE2, je souhaite mettre cette expérience au service de votre gouvernance SI, de la continuité de service et du projet ERP. Je serais heureux de vous en dire davantage lors d'un entretien."
+  ],
+  "formule": "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.",
+  "signature": "Prénom NOM"
+ }
+}

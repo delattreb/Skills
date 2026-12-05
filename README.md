@@ -11,6 +11,7 @@ Mes skills personnels pour Claude.
 | [pro-ppt-neoma](pro/pro-ppt-neoma/SKILL.md) | Créer un PowerPoint modifiable au format NEOMA. |
 | [pro-sauvegarde-contexte](pro/pro-sauvegarde-contexte/SKILL.md) | Sauvegarder la conversation en cours en fiche taguée dans Obsidian (NeomaVault, dossier Sauvegarde, classée par sujet). |
 | [pro-recherche-emploi-informatique](pro/pro-recherche-emploi-informatique/SKILL.md) | Rechercher et classer des offres de responsable informatique à Rouen, et trier ma boîte Gmail « Emploi ». |
+| [pro-generation-cv-lettre-motivation](pro/pro-generation-cv-lettre-motivation/SKILL.md) | Générer un CV et une lettre de motivation sur mesure pour une offre d'emploi (analyse des mots-clés), au gabarit « New CV » en .ai et .pdf, à partir de ma note Obsidian Emploi/CV/Contenu.md. |
 | [pro-veille](pro/pro-veille/SKILL.md) | Veille quotidienne classée en six catégories (politique, économie, IA, informatique, développement, 3D) à partir de flux RSS et de la recherche web, un fichier daté par jour dans Obsidian (MonVault). Remplace pro-veille-informatique et perso-information. |
 | [perso-critique-dessin](perso/perso-critique-dessin/SKILL.md) | Critiquer mes dessins, les intégrer dans mes fiches Obsidian et suivre ma progression. |
 | [perso-culture-generale-obsidian](perso/perso-culture-generale-obsidian/SKILL.md) | Créer et gérer les fiches illustrées de culture générale du parcours CGI dans Obsidian. |

@@ -1,0 +1,132 @@
+---
+name: "pro-generation-cv-lettre-motivation"
+description: "Génère pour une offre d'emploi donnée un CV sur mesure et la lettre de motivation correspondante, au gabarit graphique « New CV » de Bruno Delattre (fichiers .ai compatibles Illustrator et .pdf). Analyse l'offre et ses mots-clés, puis choisit et reformule ses expériences réelles tirées de la note Obsidian MonVault/Emploi/CV/Contenu.md. À utiliser dès qu'une offre est fournie (texte collé, lien, offre trouvée par pro-recherche-emploi-informatique ou alerte Gmail « Emploi ») et qu'il est question de postuler, candidater, adapter ou cibler le CV, écrire une lettre de motivation ou préparer une candidature, même sans citer le skill."
+---
+
+# Génération du CV et de la lettre de motivation
+
+Pour une offre d'emploi passée en référence, ce skill produit :
+1. un CV de 2 pages au gabarit « New CV » ;
+2. une lettre de motivation d'une page, au même en-tête ;
+3. chacun en `.ai` (PDF compatible Illustrator, texte vectoriel éditable) et en `.pdf` prêt à envoyer ;
+4. dans la réponse, l'analyse des mots-clés de l'offre et leur couverture par le parcours.
+
+Le CV et la lettre suivent la même logique : analyser l'offre, en tirer les mots-clés, puis choisir dans le parcours de Bruno les expériences qui y répondent et les formuler avec ces mots.
+
+## Sources
+
+| Quoi | Où | Comment la lire |
+|---|---|---|
+| Parcours complet (contenu du CV) | Note Obsidian `MonVault/Emploi/CV/Contenu.md` | Sur le PC : `G:\Mon Drive\ObsidianVault\MonVault\Emploi\CV\Contenu.md` (outils remote-devices, demander le dossier `Emploi` s'il n'est pas connecté). Sinon Google Drive : fichier `Contenu.md` du dossier `MonVault/Emploi/CV`. |
+| Photo | `MonVault/Emploi/CV/photo.jpg` | La copier dans le dossier de travail (device_stage_files, ou téléchargement Drive). |
+| Gabarit graphique | `scripts/build_cv.py`, `assets/` | Reproduit `New CV.ai` : ne pas le redessiner. |
+| Structure du JSON | `references/format-contenu.md`, `references/exemple-contenu.json` | Lire avant d'écrire le JSON. |
+
+La note Contenu est la seule source de faits. Bruno la tient à jour ; la lire en entier à chaque lancement, sans se fier à une version précédente. Si elle est inaccessible, le dire et s'arrêter : sans elle, le skill n'a rien de vrai à écrire.
+
+Le dépôt est public. Coordonnées, photo et contenu du parcours ne s'y écrivent jamais : ils transitent seulement par le dossier de travail.
+
+## La règle qui passe avant tout : ne rien inventer
+
+Un recruteur vérifie en entretien, et un fait inventé peut coûter le poste. Le skill choisit, ordonne et reformule ce qui est dans la note Contenu. Il n'ajoute ni poste, ni chiffre, ni outil, ni certification, ni niveau de langue absent de la note.
+
+Reprendre le vocabulaire de l'offre est le cœur du travail : si l'offre dit « gouvernance du SI » et que la note dit « structuration et pilotage de la roadmap du SI », reprendre « gouvernance » est légitime. Écrire « 15 collaborateurs » quand la note dit 11 ne l'est pas.
+
+Une exigence de l'offre que la note ne couvre pas n'apparaît ni dans le CV ni dans la lettre comme acquise. Elle est signalée dans l'analyse. La lettre peut la traiter honnêtement (compétence voisine réelle, envie d'apprendre) ou ne pas en parler.
+
+Les points listés sous « Points à confirmer » en fin de note restent formulés prudemment tant que Bruno ne les a pas tranchés.
+
+## Déroulé
+
+### 1. Récupérer l'offre
+
+- Texte collé : l'utiliser tel quel.
+- Lien : le lire avec WebFetch. Si la page est inaccessible (LinkedIn connecté, par exemple), demander le texte.
+- Offre issue de `pro-recherche-emploi-informatique` ou d'une alerte Gmail « Emploi » : récupérer le texte complet de l'offre, pas seulement le résumé.
+
+Relever : intitulé exact, entreprise, lieu, référence, interlocuteur s'il est nommé, rattachement hiérarchique, taille de l'équipe et du périmètre.
+
+Si l'entreprise est peu connue, une ou deux recherches web sur son activité nourrissent la lettre. Ne citer que ce qui est trouvé.
+
+### 2. Analyser les mots-clés
+
+Construire la liste des mots-clés de l'offre, chacun classé :
+- **Exigé** : dans le profil requis, les missions principales, ou répété ;
+- **Souhaité** : « un plus », « idéalement », missions secondaires ;
+- **Culture** : valeurs, ton, environnement (groupe industriel, école, start-up, public).
+
+Prendre les termes de l'offre tels qu'ils sont écrits (« schéma directeur », « PCA/PRA », « ITIL », « appels d'offres »), puisque ce sont ceux que le recruteur et les outils de tri cherchent.
+
+Pour chaque mot-clé, chercher dans la note Contenu la ou les preuves : poste, mission, gain, formation. Noter le résultat : **couvert** (preuve directe), **partiel** (preuve voisine), **non couvert**.
+
+Cette table guide tout le reste. Les mots-clés exigés et couverts doivent apparaître dans le CV, avec le mot de l'offre, et les plus forts dans la lettre.
+
+### 3. Construire le contenu du CV
+
+Remplir le bloc `cv` du JSON :
+
+- **Titre.** L'intitulé du poste visé quand il correspond au niveau réel de Bruno (par exemple « Responsable des Systèmes d'Information »). Sinon, garder « Responsable de pôle SI ».
+- **Accroche.** Deux lignes : ancienneté + 2 ou 3 spécialités qui reprennent les mots-clés exigés et couverts. Elle doit rester dans le bandeau bleu.
+- **Recherche.** Une phrase courte, sur une ligne, réécrite pour le poste visé.
+- **Expériences détaillées.** Les trois postes récents de la note, dans l'ordre chronologique inverse. Pour chacun, garder les 4 à 7 missions qui portent le plus de mots-clés, les ordonner par pertinence pour l'offre, et les reformuler avec les mots de l'offre. Les gains chiffrés passent en premier.
+- **Expériences précédentes.** Une ligne par poste, au format du gabarit. Une ligne peut s'enrichir d'un détail de la note si l'offre le valorise (par exemple le pilotage de développeurs offshore pour un poste avec prestataires étrangers).
+- **Formations et diplômes.** Formations récentes par défaut ; remonter une formation ancienne seulement si un mot-clé la rend utile.
+- **Compétences.** 4 groupes au plus, renommés et réordonnés selon les mots-clés. Les compétences techniques peuvent former un groupe si le poste est technique.
+- **Soft skills, niveau, intérêts.** Reprendre la note ; ordonner les soft skills selon la culture de l'offre.
+- **Contact et photo.** Coordonnées de la note, chemin de la photo copiée.
+
+Le CV tient sur 2 pages : c'est ce que le gabarit prévoit et ce qu'un recruteur lit. Couper ce qui sert peu l'offre plutôt que de tout garder.
+
+### 4. Rédiger la lettre
+
+Même méthode que le CV : la lettre répond aux mots-clés exigés de l'offre, preuves de la note à l'appui.
+
+Une page, environ 300 à 380 mots de corps, en français, vouvoiement.
+
+- Destinataire : la personne nommée dans l'offre si elle l'est, sinon le service recrutement de l'entreprise.
+- Lieu et date : commune de l'adresse de la note + date du jour en toutes lettres.
+- Objet : intitulé exact de l'offre, et sa référence si elle existe.
+- Paragraphe 1 : pourquoi ce poste dans cette entreprise, avec un élément précis tiré de l'offre ou de la recherche sur l'entreprise.
+- Paragraphes 2 et 3 : deux ou trois réalisations de la note qui répondent aux mots-clés exigés, avec leurs chiffres réels.
+- Paragraphe final : ce que Bruno apporte sur les enjeux de l'offre, disponibilité pour un entretien.
+- Formule de politesse classique.
+
+Écrire comme Bruno parlerait à un DSI ou à un DRH : phrases directes, concrètes, sans formules creuses (« passionné depuis toujours », « je me permets de »), sans tiret cadratin. Ne pas recopier le CV : la lettre raconte deux ou trois réalisations, le CV liste.
+
+### 5. Générer les fichiers
+
+Écrire le JSON dans le dossier de travail (jamais dans le dépôt), puis :
+
+```bash
+python scripts/build_cv.py contenu.json sortie --prefixe "Entreprise - Intitulé court"
+```
+
+Dépendances : Python 3, reportlab, Pillow. Le préfixe entre dans le nom des fichiers : n'y mettre que des lettres, chiffres, espaces et tirets.
+
+### 6. Vérifier
+
+Convertir les pages en images et les regarder (`pdftoppm -r 60 -png fichier.pdf apercu`) :
+- le CV tient sur 2 pages, la lettre sur 1 (le script l'annonce aussi sur stderr) ;
+- aucun texte ne chevauche la colonne droite ou le bandeau ;
+- aucun en-tête d'expérience n'est seul en bas de page ;
+- pas une ou deux lignes d'expériences précédentes isolées en haut de page 2 : retirer alors une mission peu utile pour l'offre en page 1 et régénérer ;
+- accroche et recherche restent dans le bandeau bleu (le script avertit sinon).
+
+Relire ensuite chaque puce du CV et chaque phrase de la lettre contre la note Contenu : chaque fait doit s'y retrouver.
+
+### 7. Livrer
+
+Envoyer les quatre fichiers. Dans la réponse :
+- la table des mots-clés exigés et souhaités, avec leur couverture (couvert, partiel, non couvert) ;
+- les choix faits (titre retenu, missions mises en avant) ;
+- les questions à trancher par Bruno, s'il y en a.
+
+Si Bruno demande d'enregistrer la candidature ailleurs (Google Drive, Obsidian), le faire en plus.
+
+## Ouvrir et retoucher dans Illustrator
+
+Le `.ai` est un PDF compatible Illustrator : Illustrator et VectorCraft l'ouvrent directement, texte et formes restent modifiables. Pour éditer le texte sans substitution de police, installer sur le poste les polices de `assets/fonts/` (Open Sans Regular, Light, SemiBold, Liberation Sans Bold, licence OFL).
+
+## Mettre à jour le parcours
+
+Quand Bruno donne une nouvelle expérience, formation, certification ou un nouveau chiffre, modifier la note Contenu (section concernée, même format, date `mis_a_jour` du YAML) et le dire. Le connecteur Google Drive ne peut pas modifier cette note : passer par le PC (remote-devices).
