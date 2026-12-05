@@ -1,6 +1,6 @@
 ---
 name: "pro-generation-cv-lettre-motivation"
-description: "Génère pour une offre d'emploi donnée un CV sur mesure et la lettre de motivation correspondante, au gabarit graphique « New CV » de Bruno Delattre (fichiers .ai compatibles Illustrator et .pdf). Analyse l'offre et ses mots-clés, puis choisit et reformule ses expériences réelles tirées de la note Obsidian MonVault/Emploi/CV/Contenu.md. Bruno fournit lui-même l'offre (texte collé, lien ou fichier). À utiliser dès qu'il en donne une et qu'il est question de postuler, candidater, adapter ou cibler le CV, écrire une lettre de motivation ou préparer une candidature, même sans citer le skill."
+description: "Génère pour une offre d'emploi donnée un CV sur mesure et la lettre de motivation correspondante, au gabarit graphique « New CV » de Bruno Delattre (fichiers Illustrator .ai). Analyse l'offre et ses mots-clés, puis choisit et reformule ses expériences réelles tirées de la note Obsidian MonVault/Emploi/CV/Contenu.md. Bruno fournit lui-même l'offre (texte collé, lien ou fichier). À utiliser dès qu'il en donne une et qu'il est question de postuler, candidater, adapter ou cibler le CV, écrire une lettre de motivation ou préparer une candidature, même sans citer le skill."
 ---
 
 # Génération du CV et de la lettre de motivation
@@ -8,7 +8,7 @@ description: "Génère pour une offre d'emploi donnée un CV sur mesure et la le
 Pour une offre d'emploi passée en référence, ce skill produit :
 1. un CV de 2 pages au gabarit « New CV » ;
 2. une lettre de motivation d'une page, au même en-tête ;
-3. chacun en `.ai` (PDF compatible Illustrator, texte vectoriel éditable) et en `.pdf` prêt à envoyer ;
+3. chacun en un seul fichier Illustrator `.ai` (texte vectoriel éditable). Pas de PDF : Bruno l'exporte lui-même depuis Illustrator ;
 4. dans la réponse, l'analyse des mots-clés de l'offre et leur couverture par le parcours.
 
 Le CV et la lettre suivent la même logique : analyser l'offre, en tirer les mots-clés, puis choisir dans le parcours de Bruno les expériences qui y répondent et les formuler avec ces mots.
@@ -108,7 +108,7 @@ Dépendances : Python 3, reportlab, Pillow. Le préfixe entre dans le nom des fi
 
 ### 6. Vérifier
 
-Convertir les pages en images et les regarder (`pdftoppm -r 60 -png fichier.pdf apercu`) :
+Convertir les pages en images et les regarder (`pdftoppm -r 60 -png fichier.ai apercu` : le `.ai` est lisible comme un PDF) :
 - le CV tient sur 2 pages, la lettre sur 1 (le script l'annonce aussi sur stderr) ;
 - aucun texte ne chevauche la colonne droite ou le bandeau ;
 - aucun en-tête d'expérience n'est seul en bas de page ;
@@ -119,7 +119,7 @@ Relire ensuite chaque puce du CV et chaque phrase de la lettre contre la note Co
 
 ### 7. Livrer
 
-Envoyer les quatre fichiers. Dans la réponse :
+Envoyer les deux fichiers `.ai`. Dans la réponse :
 - la table des mots-clés exigés et souhaités, avec leur couverture (couvert, partiel, non couvert) ;
 - les choix faits (titre retenu, missions mises en avant) ;
 - les questions à trancher par Bruno, s'il y en a.

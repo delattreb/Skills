@@ -6,12 +6,11 @@ Usage :
 
 Le JSON contient deux clés : "cv" et "lettre" (voir references/format-contenu.md).
 Les données personnelles (coordonnées, photo) viennent du JSON, jamais du dépôt.
-Sorties, pour chaque document : un .ai (PDF compatible Illustrator, texte vectoriel
-éditable) et un .pdf identique, prêt à envoyer.
+Sortie, pour chaque document : un seul fichier .ai (PDF compatible Illustrator,
+texte vectoriel éditable). L'export PDF se fait dans Illustrator.
 """
 import argparse
 import json
-import shutil
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -290,18 +289,16 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     suffixe = f" - {a.prefixe}" if a.prefixe else ""
 
-    cv_pdf = out / f"CV {d['cv']['nom']}{suffixe}.pdf"
-    nb = construire_cv(d["cv"], cv_pdf)
-    shutil.copy(cv_pdf, cv_pdf.with_suffix(".ai"))
-    print(f"CV : {nb} page(s) -> {cv_pdf} (+ .ai)")
+    cv_ai = out / f"CV {d['cv']['nom']}{suffixe}.ai"
+    nb = construire_cv(d["cv"], cv_ai)
+    print(f"CV : {nb} page(s) -> {cv_ai}")
     if nb > 2:
         print("ATTENTION : le CV dépasse 2 pages. Couper des missions ou des compétences.", file=sys.stderr)
 
     if d.get("lettre"):
-        lm_pdf = out / f"Lettre de motivation {d['cv']['nom']}{suffixe}.pdf"
-        construire_lettre(d["lettre"], d["cv"], lm_pdf)
-        shutil.copy(lm_pdf, lm_pdf.with_suffix(".ai"))
-        print(f"Lettre -> {lm_pdf} (+ .ai)")
+        lm_ai = out / f"Lettre de motivation {d['cv']['nom']}{suffixe}.ai"
+        construire_lettre(d["lettre"], d["cv"], lm_ai)
+        print(f"Lettre -> {lm_ai}")
 
 
 
