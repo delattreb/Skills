@@ -3,7 +3,7 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 La version du plugin (`.claude-plugin/plugin.json`) sert de version unique de release. Le détail par skill reste dans le `CHANGELOG.md` de chaque skill.
 
-## [Non publié]
+## [4.2.0] — 2026-12-05
 ### Modifié
 - `pro-generation-cv-lettre-motivation` 0.2.0 : lecture de la note Contenu restructurée en banque de briques (profils cibles, briques, réalisations, compétences prouvées, lexique), règles des cases `[à compléter]` et `[à valider]`.
 
