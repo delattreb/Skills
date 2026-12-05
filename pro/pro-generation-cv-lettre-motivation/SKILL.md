@@ -1,6 +1,6 @@
 ---
 name: "pro-generation-cv-lettre-motivation"
-description: "Génère pour une offre d'emploi donnée un CV sur mesure et la lettre de motivation correspondante, au gabarit graphique « New CV » de Bruno Delattre (fichiers .ai compatibles Illustrator et .pdf). Analyse l'offre et ses mots-clés, puis choisit et reformule ses expériences réelles tirées de la note Obsidian MonVault/Emploi/CV/Contenu.md. À utiliser dès qu'une offre est fournie (texte collé, lien, offre trouvée par pro-recherche-emploi-informatique ou alerte Gmail « Emploi ») et qu'il est question de postuler, candidater, adapter ou cibler le CV, écrire une lettre de motivation ou préparer une candidature, même sans citer le skill."
+description: "Génère pour une offre d'emploi donnée un CV sur mesure et la lettre de motivation correspondante, au gabarit graphique « New CV » de Bruno Delattre (fichiers .ai compatibles Illustrator et .pdf). Analyse l'offre et ses mots-clés, puis choisit et reformule ses expériences réelles tirées de la note Obsidian MonVault/Emploi/CV/Contenu.md. Bruno fournit lui-même l'offre (texte collé, lien ou fichier). À utiliser dès qu'il en donne une et qu'il est question de postuler, candidater, adapter ou cibler le CV, écrire une lettre de motivation ou préparer une candidature, même sans citer le skill."
 ---
 
 # Génération du CV et de la lettre de motivation
@@ -38,11 +38,14 @@ Les points listés sous « Points à confirmer » en fin de note restent formul�
 
 ## Déroulé
 
-### 1. Récupérer l'offre
+### 1. Lire l'offre fournie par Bruno
+
+Bruno passe lui-même l'offre en référence. Le skill ne cherche pas d'offre et ne fouille ni Gmail ni les résultats d'une recherche d'emploi.
 
 - Texte collé : l'utiliser tel quel.
 - Lien : le lire avec WebFetch. Si la page est inaccessible (LinkedIn connecté, par exemple), demander le texte.
-- Offre issue de `pro-recherche-emploi-informatique` ou d'une alerte Gmail « Emploi » : récupérer le texte complet de l'offre, pas seulement le résumé.
+- Fichier joint (PDF, capture, .docx) : le lire.
+- Aucune offre dans la demande : la demander et attendre, sans rien générer.
 
 Relever : intitulé exact, entreprise, lieu, référence, interlocuteur s'il est nommé, rattachement hiérarchique, taille de l'équipe et du périmètre.
 
