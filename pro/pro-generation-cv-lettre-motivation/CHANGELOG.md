@@ -4,6 +4,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [Sem
 
 ## [Non publié]
 
+## [0.2.0] — 2026-12-05
+### Modifié
+- Lecture de la note Contenu restructurée en banque de briques : profils cibles P1 à P6, briques identifiées (NEO, LIN, ECO), réalisations Situation-Action-Résultat, compétences reliées à leurs preuves, lexique d'équivalences, outils, cible de recherche.
+- Règles des cases `[à compléter]` (jamais estimées) et `[à valider]` (jamais utilisées telles quelles), certifications non confirmées écrites comme formations.
+- Signal quand l'offre tombe dans les postes ou secteurs écartés.
+- Livraison : liste des cases de la note qui auraient renforcé la candidature.
+
 ## [0.1.0] — 2026-12-05
 ### Ajouté
 - Génération, pour une offre d'emploi, d'un CV de 2 pages et d'une lettre de motivation d'une page au gabarit « New CV » (bandeau bleu, photo ronde, colonne contact / soft skills / niveau), en un seul fichier Illustrator `.ai` par document (l'export PDF se fait dans Illustrator).
